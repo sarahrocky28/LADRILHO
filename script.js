@@ -1,6 +1,11 @@
 const url = `https://picsum.photos/v2/list?page=10&limit=20`
 const body = document.querySelector("body")
 const main = document.querySelector("main")
+const header = document.querySelector("header")
+const Lua = document.querySelector("#Lua")
+
+
+
 // Criação de função assincrona para buscar os dados da url
 async function getDados(url) {
     // Variavel para armazenar os dados do fetch
@@ -24,8 +29,10 @@ function filtrarDados(dados) {
 }
 
 function estilizarMural() {
-    body.className = "flex items-center justify-center bg-yellow-400 p-10";
+    body.className = "flex-col items-center justify-center bg-yellow-400 p-10";
     main.classList.add("columns-3", "*:mt-5", "gap-5");
+    header.className = "flex justify-end  gap-7 "
+    Lua.className = "size-13 m-5"
 }
 
 estilizarMural();
@@ -40,3 +47,18 @@ function inserirIMG(url) {
 
     main.appendChild(img)
 }
+
+//Modo escuro e claro
+
+
+
+Lua.addEventListener("click", () => {
+    const escuro = Lua.src.includes("moon-solid.png");
+
+    if (escuro) {
+        Lua.src = "./img/sun-solid.png";
+    } else {
+        Lua.src = "./img/moon-solid.png";
+    }
+});
+console.log(Lua)
