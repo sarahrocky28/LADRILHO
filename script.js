@@ -1,4 +1,4 @@
-const url = `https://picsum.photos/v2/list?page=10&limit=20`
+const url = `https://picsum.photos/v2/list?page=12&limit=30`
 const body = document.querySelector("body")
 const main = document.querySelector("main")
 const header = document.querySelector("header")
@@ -23,14 +23,14 @@ getDados(url);
 
 //Função para filtrar os endereços (url's) das imagens recebidas
 function filtrarDados(dados) {
-    const urlIMG = dados.forEach((elemento) => {
-        inserirIMG(elemento.download_url);
+    dados.forEach((elemento) => {
+        inserirIMG(elemento.download_url, elemento.author);
     });
 }
 
 function estilizarMural() {
-    body.className = "flex-col items-center justify-center bg-yellow-400 p-10";
-    main.classList.add("columns-3", "*:mt-5", "gap-5");
+    body.className = "flex-col items-center justify-center bg-blue-200 p-10 transition-colors duration-500";
+    main.classList.add("columns-1", "md:columns-2", "lg:columns-3", "*:mt-5", "gap-5");
     header.className = "flex justify-end  gap-7 "
     Lua.className = "size-13 m-5"
 }
@@ -38,14 +38,23 @@ function estilizarMural() {
 estilizarMural();
 
 
-function inserirIMG(url) {
+function inserirIMG(url, autor) {
+    // Cria um container para agrupar imagem + nome
+    let container = document.createElement("div");
+    container.className = "relative"; // necessário pro texto ficar sobre a imagem
 
-    //Cria o elemento IMG 
-    let img = document.createElement("img")
-    //Adiciona o valor da url recebida dentro da propidade src (source)
-    img.src = url
+    let img = document.createElement("img");
+    img.src = url;
+    img.className = "w-full ";
 
-    main.appendChild(img)
+    // Cria o elemento com o nome do autor
+    let nome = document.createElement("p");
+    nome.textContent = autor;
+    nome.className = "absolute bottom-2 left-2 bg-black/50 text-white text-sm px-2 py-1 rounded";
+
+    container.appendChild(img);
+    container.appendChild(nome);
+    main.appendChild(container);
 }
 
 //Modo escuro e claro
@@ -57,8 +66,14 @@ Lua.addEventListener("click", () => {
 
     if (escuro) {
         Lua.src = "./img/sun-solid.png";
+        Lua.classList.add("brightness-0", "invert");//inverter a cor do sol
+        body.classList.remove("bg-blue-200");
+        body.classList.add("bg-blue-900");
     } else {
         Lua.src = "./img/moon-solid.png";
+        Lua.classList.remove("brightness-0", "invert");
+        body.classList.remove("bg-blue-900");
+        body.classList.add("bg-blue-200",);
     }
 });
 console.log(Lua)
